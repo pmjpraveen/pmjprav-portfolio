@@ -25,7 +25,7 @@ export const personalProjects: PersonalProject[] = [
     url: "https://getalong.xyz",
     host: "getalong.xyz",
     thumbnail: "/projects/getalong/tile.webp",
-    imageAlt: "Along, the group trip planner: home, day-by-day plan and balances screens",
+    imageAlt: "Along: Plan the trip, split the costs together. The home screen on an iPhone over a painted mountain meadow",
     platform: "iPhone, Android",
     highlights: [
       "Plan together. A day-by-day itinerary with maps, edits, moves and undo. Changes show for everyone straight away.",
