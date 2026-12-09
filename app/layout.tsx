@@ -39,6 +39,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Praveenkumar", url: SITE_URL }],
   creator: "Praveenkumar",
   category: "design",
+  verification: { google: "Sh0FxdrUE9ZG3DH0YVnLHf28Zs4WNwdFCa36SbHOQD4" },
   keywords: [
     "Praveenkumar",
     "product designer",
