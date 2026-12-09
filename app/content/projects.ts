@@ -119,7 +119,7 @@ export const projects: Project[] = [
     slug: "two-way-communication",
     client: "Amazon",
     number: "01",
-    title: "Developer Support",
+    title: "From a contact support form to a conversation",
     category: "Developer Tools",
     description:
       "Developers on Amazon's Appstore could open a support case, then lose track of it in email. I brought support into the developer console, gave every case a page to follow, and set out an AI assistant that answers first.",
@@ -131,7 +131,7 @@ export const projects: Project[] = [
       team: "PM, technical PM, engineering, research, design manager, MarTech team",
       platform: "Web · Developer console",
     },
-    headline: "Turning a support form into cases developers can follow",
+    headline: "From a contact support form to a conversation",
     splitSteps: true,
     tint: "#232f3e", // Amazon's squid ink
     stats: [
@@ -168,10 +168,10 @@ export const projects: Project[] = [
     },
     // Story lives in app/content/work/two-way-communication.md.
     thumbnail: "/projects/two-way-communication/tile.webp",
-    imageAlt: "Amazon Developer Support: a support case shown as a thread, with replies from Amazon Support",
+    imageAlt: "Amazon support cases: a case shown as a thread, with replies from Amazon Support",
     heroVisual: {
       src: "/projects/two-way-communication/tile.webp",
-      alt: "Amazon Developer Support: a support case shown as a thread, with replies from Amazon Support",
+      alt: "Amazon support cases: a case shown as a thread, with replies from Amazon Support",
     },
   },
 

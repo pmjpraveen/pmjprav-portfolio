@@ -1,34 +1,43 @@
-## Support was hard to find, and cases vanished into email | 01 · Problem
+## A developer wrote in, and heard nothing back | 01 · The silence
 
-I asked the PM for case volume and mapped every route to support. The support team's numbers became the baseline.
+Picture a developer who has just shipped an app to Amazon's Appstore and hit a problem. They want to ask someone. First they have to find where.
 
-![Baseline: about 13.9k cases over eight months, about 2% spam](/projects/two-way-communication/illus-dots-baseline.png "Illustration · The baseline. About 2 in every 100 cases were spam.")
-
-1. **Hard to find.** Support sat on a company-wide contact page, among options for all of Amazon.
-2. **Nothing to follow.** After sending, the case was invisible. Everything ran over email.
-3. **Missed replies became new tickets.** A reply the developer couldn't see led to a duplicate case.
-
-![How a reply the developer could not see became a second ticket](/projects/two-way-communication/illus-chain.png "Illustration · One missed reply became a duplicate ticket.")
-
-The old experience:
+Support was not in the developer console. It sat on a company-wide Contact Us page, among options meant for all of Amazon, and the developer had to pick their marketplace from a long category list before a route to developer support appeared.
 
 ![Step 1: the company-wide Contact Us form](/projects/two-way-communication/old-contact-1.png "Step 1 · A company-wide Contact Us page. The developer picks the marketplace from a category list.")
 ![Step 2: a route to developer support appears](/projects/two-way-communication/old-contact-2.png "Step 2 · Choosing the marketplace reveals a route to developer support.")
+
+After sending, a developer got a confirmation and nothing else.
+
 ![Step 3: a plain confirmation](/projects/two-way-communication/old-contact-3.png "Step 3 · After sending, only a confirmation. Contact details are replaced.")
+
+No case page, no status, nothing to open. Everything after the form ran over email. When a reply landed somewhere the developer didn't see it, they did the only thing left and wrote in again. One missed reply became a second ticket.
+
+![How a reply the developer could not see became a second ticket](/projects/two-way-communication/illus-chain.png "Illustration · One missed reply became a duplicate ticket.")
+
 ![The old journey: a form, then everything in email](/projects/two-way-communication/illus-flow-before.png "The old journey · Only the form is in the console. Everything after it is in the inbox.")
 
-Developers and research said the same:
+I came in to fix this, and the first thing I did was ask the PM for case volume and map every route to support. The support team's numbers became the baseline: about 13.9k cases over eight months, and about 2% of them spam.
+
+![Baseline: about 13.9k cases over eight months, about 2% spam](/projects/two-way-communication/illus-dots-baseline.png "Illustration · The baseline. About 2 in every 100 cases were spam.")
+
+Developers were saying the same thing in their own words, and research agreed. Support was the largest theme in developer sentiment, and mostly negative.
 
 ![A developer forum post](/projects/two-way-communication/forum-voice.png "Forum · No one answers the contact form. Author details removed.")
+
 ![Developer sentiment by theme](/projects/two-way-communication/sentiment-themes.png "Research · Support is the largest theme, and mostly negative.")
 
-## Two teams took the cases, and Google Play already let developers follow one | 02 · Research
+## Behind the form were two teams, and a rival that got it right | 02 · The people
 
-The plan came with research on who writes in, and a look at how other platforms do it.
+The plan I was given came with research on who writes in, and why.
 
 ![Four reasons developers wrote in](/projects/two-way-communication/illus-reasons.png "Illustration · Why developers wrote in.")
 
+Behind the form, the cases went to two teams, DART and ASQS, with content policy beside them.
+
 ![Where the cases went: DART, ASQS and content policy](/projects/two-way-communication/illus-dots-split.png "Illustration · Where the cases went.")
+
+The developers' words were blunt.
 
 > “I have just stopped putting any apps here, and cannot recommend any developer to get into this store without support.”
 > — A developer, on the forum
@@ -36,7 +45,7 @@ The plan came with research on who writes in, and a look at how other platforms 
 > “I have written many times in over three years, but have never received an actual response.”
 > — A developer, in research feedback
 
-**Benchmark: Google Play Console** suggests articles before a case can be submitted, then lets a developer track it across teams. The full benchmark is in the appendix.
+Then I looked at how another store handled the same moment. Google Play Console suggests articles before a case can be submitted, then lets a developer track the case across teams. It showed a developer could follow their own case, and that articles could come first. The full benchmark is in the appendix.
 
 ::: decision Which case tool to build on
 Options | Four case tools, compared
@@ -44,23 +53,31 @@ Chose | The existing internal tool
 Because | It needed the least change.
 :::
 
-## Three steps, each one unlocking the next | 03 · Strategy
+## Five questions to judge it by | 03 · The plan
+
+Product management had written the plan in late 2023, before I joined. I designed within it, and I read it through HEART, so each part of the design answered a question about the developer.
+
+::: rows
+Happiness | Do developers feel heard? The signal is the forum posts and the support sentiment theme, which were the starting point.
+Engagement | Do developers follow their own case, reply in the thread and use their app's Communications panel?
+Adoption | Is support found and used from inside the console, not on a company-wide page?
+Retention | Do developers stay in one case, or write in again? Duplicate tickets and re-opened cases show it.
+Task success | Does a developer get an answer without a ticket, or a ticket that gets resolved? Tickets reaching support and turnaround show it.
+:::
+
+The plan's logic was simple: three steps, each giving the next something to stand on.
 
 ![Three steps, each unlocking the next: Find, Follow, Answer](/projects/two-way-communication/illus-strategy.png "Illustration · Each step gives the next one something to build on.")
 
-Product management wrote the plan in late 2023, before I joined. I designed within it.
+First, make support easy to find (adoption). Second, give every case a page a developer could follow (engagement and retention). Third, let an assistant answer the routine questions before they ever became tickets (task success).
 
-![From a plan on paper to two launches](/projects/two-way-communication/illus-process.png "Illustration · The process, from the plan to two launches.")
+I was the only designer. Phase 1 took about three weeks to design, then a week of review and handoff.
 
-## Support got its own entry in the navigation | 04 · Phase 1a
+## Step one: give support a front door | 04 · Finding it
 
-::: rows
-Problem | Support was hard to find.
-Decision | Option B: a mega menu in the top navigation.
-Outcome | Engineering and the PM aligned. Its effect on tickets sits in the Phase 1 result.
-:::
+The first problem was the simplest to say: a developer couldn't find support. I sketched two directions in low fidelity.
 
-Two directions went forward from my low-fidelity screens.
+The first tucked support inside the avatar menu, beside Settings and Logout. The second put it in the top navigation as a mega menu.
 
 ::: decision Where support lives
 ![Option A: support inside the avatar menu](/projects/two-way-communication/option-avatar-menu.png "Option A · Support inside the avatar menu, beside Settings and Logout. Name replaced.")
@@ -70,13 +87,11 @@ Chose | The mega menu
 Because | It shows every option at a glance, and gets a developer to the forum, a ticket or the docs from one place. I walked both through with engineering and the PM, and most of the room preferred it.
 :::
 
-## Every case got a page, a thread and a status | 05 · Phase 1b
+Engineering and the PM aligned on the mega menu. Support finally had a place of its own.
 
-::: rows
-Problem | After submitting, a developer got nothing back in the console, so replies got missed.
-Decision | Keep the whole journey in the console, in five parts.
-Outcome | About 47% fewer tickets than the baseline. Duplicates dropped, because developers could see their own cases.
-:::
+## Step two: make a case something you can follow | 05 · Following it
+
+Finding support was only half of it. The deeper trouble was what happened after a developer pressed send. I couldn't fix that by polishing a form. I had to change what a case was.
 
 ::: key-decision How a developer follows a case
 Options | A form, then everything over email · A case page in the console, with a thread and a status
@@ -84,64 +99,55 @@ Chose | A case page, written as a thread
 Because | Developers asked for an email-like thread, and seeing their own cases removed the reason to raise a second ticket. Duplicates dropped.
 :::
 
-![The status model: open, pending support action, pending developer action and resolved](/projects/two-way-communication/illus-status.png "Illustration · The status says whose move it is.")
-
-### The journey stays in the console
-**Problem.** After sending, the case was invisible, and everything ran over email.
-
-**Solution.** A confirmation with a case ID, then a case page to follow up or re-open.
+So the whole journey moved into the console. A developer sends a case, gets a confirmation with a case ID, and lands on a case page where they can follow up or re-open it.
 
 ![The new journey: everything happens in the console](/projects/two-way-communication/illus-flow-after.png "The new journey · Highlighted steps are new pages.")
 
-### A form that asks for what support needs
-**Problem.** The old form was a company-wide Contact Us page, where a developer picked the marketplace from a category list for all of Amazon.
-
-**Solution.** Category, then topic. Searchable apps. Prompts for what support asks first. The full structure is in the appendix.
+The form came first. Instead of a marketplace picked from a list for all of Amazon, a developer chose a category, then a topic, picked their app from a searchable list, and got prompts for the things support asks first.
 
 ![The case form with category, topic and related apps selected](/projects/two-way-communication/related-apps.png#3/4 "The form · Category, topic, related apps and guided description. Example data.")
 
-### Every case, in one list
-**Problem.** Developers couldn't see their own cases, so they raised new ones.
-
-**Solution.** Search, sort and filter. The status says whose move it is.
+Then the case list. Developers could finally see their own cases, with search, sort and filter, and a status that says whose move it is: open, pending support action, pending developer action or resolved.
 
 ![The case list with search, filters and status](/projects/two-way-communication/case-list.png "The case list · Example data.")
 
-### A case is a thread
-**Problem.** A reply the developer couldn't see led to a duplicate case.
+![The status model: open, pending support action, pending developer action and resolved](/projects/two-way-communication/illus-status.png "Illustration · The status says whose move it is.")
 
-**Solution.** The conversation and details in one view, with the reply box below. No reason to raise a second ticket.
+Then the case itself, written as a thread, because that is what developers had asked for. The conversation and the case details sit in one view, with the reply box below. A reply could no longer go unseen, and there was no reason left to raise a second ticket.
 
 ![The case page: conversation beside case details](/projects/two-way-communication/case-thread.png "The case page · Example data.")
 
-### Cases live inside each app
-**Problem.** Replies arrived in email, away from the app they were about.
-
-**Solution.** A Communications panel for each app, with an unread count.
+Last, I brought cases to where developers already worked. Each app got a Communications panel with an unread count, so replies stopped arriving in an inbox away from the app they were about.
 
 ![An app's Communications page with two tabs and unread counts](/projects/two-way-communication/app-communications.png "The inbox · Example data.")
 
-## One case carries the whole conversation | 06 · Internal teams
+## The people on the other side of the form | 06 · The teams
 
-Two teams sat behind the form. Each had to work with the case system.
+A case system has two ends. The developer was one. The other was DART and ASQS, who had to work in the same case.
 
 ![The developer and the internal teams share one case](/projects/two-way-communication/illus-teams.png "Illustration · One case, shared by the developer and the teams behind the form.")
 
+A case could now start in two places: a developer asking for help, or ASQS asking a developer for a document. Both land in the same case, and every question and reply stays on it.
+
 ![What changed for DART, ASQS and the partner managers](/projects/two-way-communication/illus-teams-change.png "Illustration · What changed for each team.")
 
-A case can start in two places: a developer asking for help, or ASQS asking for a document. Both now land in the same case.
-
-The step-by-step flows for a document request and a help request are in the appendix.
+Three separate flows became one.
 
 ![One case moving between the developer, DART and ASQS](/projects/two-way-communication/illus-flow-combined.png "User flow · One case moves between the developer, DART and ASQS. It replaces three separate flows.")
 
-## An assistant answers first, and hands off only when it must | 07 · Phase 2
+The step-by-step flows for a document request and a help request are in the appendix.
 
-::: rows
-What Phase 1 showed | Tickets fell by about 47% and duplicates dropped. The North Star was the next step: stop routine questions becoming tickets.
-Decision | Once Phase 1 launched, the North Star was picked up as Phase 2. The plan had placed the assistant in Phase 3.
-Outcome | About 87% fewer tickets than the baseline.
-:::
+## Then the numbers came in | 07 · The result of Phase 1
+
+Phase 1 launched, and I measured what mattered: tickets reaching support, and how many were duplicates, against the support team's baseline.
+
+Tickets fell by about 47%. Duplicates dropped too, which was the point. Developers could see their own cases, so they stopped raising new ones.
+
+That was the moment the story changed. If a thread and a status could remove the reason for a second ticket, the same foundation could remove the reason for a first one.
+
+## Step three: answer before it becomes a ticket | 08 · Answering first
+
+The plan had put the AI assistant in Phase 3. Once Phase 1 launched, the North Star was picked up next, as Phase 2.
 
 ::: decision When to build the assistant
 Options | Phase 3, as the plan placed it · Phase 2, straight after Phase 1
@@ -149,54 +155,49 @@ Chose | Phase 2
 Because | Phase 1 built the case pages, so the assistant had somewhere to hand off to. Once Phase 1 launched, the North Star was picked up next.
 :::
 
+An assistant is only safe to ship when it can fail gracefully. Phase 1 had built exactly that: a place for a failed answer to land. So the assistant could answer first, and when it couldn't, it would hand off to a case.
+
+With the MarTech team, I defined three behaviours: answer, never dead-end, escalate. Answers come from documentation we already had.
+
 ![Three behaviours: answer, never dead-end, escalate](/projects/two-way-communication/illus-assistant-logic.png "Illustration · What I defined with the MarTech team, so answers come from documentation we already had.")
 
-### The North Star: chat from anywhere
-**Problem.** Routine questions still became tickets.
-
-**Solution.** Chat first, from anywhere. Only if the chat cannot resolve it does it become a case, linked to the case page.
+The North Star was chat from anywhere. A developer asks first, and only if the chat cannot resolve it does it become a case, linked to its case page.
 
 ![The North Star flow: chat first, then a case if it is needed](/projects/two-way-communication/illus-flow-northstar.png "The North Star flow · Phase 1 built the place where the handoff lands.")
 
-### The handoff, designed
-**Problem.** A chat that can't answer must never leave a developer at a dead end.
-
-**Solution.** With no answer, the chat opens a case, gives its ID and links to it.
+The handoff was the part I cared most about. A chat that can't answer must never leave a developer at a dead end, so with no answer found, it opens a case, gives its ID and links to it.
 
 ![Chat frames: a question, then a handoff to a case](/projects/two-way-communication/chat-widget.png "The handoff · With no answer found, the chat opens a case and links to it. Example data.")
 
-### The assistant opens over the console
-**Problem.** Asking for help meant leaving the page where the problem happened.
-
-**Solution.** A panel in the corner, so a developer can ask from that page.
+It opens as a panel in the corner, over the console, so a developer can ask from the page where the problem happened.
 
 ![The assistant open on the app list](/projects/two-way-communication/devassistant-panel.png "The panel · It opens over the console.")
 
-### It expands, with cited answers
-**Problem.** Answers had to come from documentation the team already had.
-
-**Solution.** A full view with a chat history. Answers carry numbered references to the documentation.
+And it expands into a full view with a chat history, where answers carry numbered references to the documentation.
 
 ![The expanded assistant with a cited answer](/projects/two-way-communication/devassistant-full.png "The expanded view · A step-by-step answer with references to the documentation.")
 
-## About 87% fewer tickets, and turnaround roughly halved | 08 · Impact
+## About 87% fewer tickets, and turnaround roughly halved | 09 · The outcome
 
-I measured tickets reaching support, and how many were duplicates, against the same baseline for both phases.
+Against the same baseline for both phases, I measured tickets reaching support and how many were duplicates.
 
 ![Tickets remaining for every 100 at the baseline: 100, about 53 after Phase 1, about 13 after Phase 2](/projects/two-way-communication/illus-dots-impact.png "Illustration · Tickets remaining against the baseline.")
 
-1. **About 47% fewer tickets after Phase 1,** against the support team's baseline. Duplicates dropped, because developers could see their own cases.
-2. **About 87% fewer after Phase 2,** with the assistant answering routine questions first.
-3. **Turnaround roughly halved,** and the tickets that still reach support are mostly the critical ones.
+::: rows
+Task success | About 47% fewer tickets after Phase 1, and about 87% fewer after Phase 2. Turnaround roughly halved, and the tickets that still reach support are mostly the critical ones.
+Retention | Duplicates dropped, because developers could see their own cases and had no reason to raise a second one. I have no re-open rate yet.
+:::
 
-Fewer tickets only counts if developers were helped. I have no satisfaction results to show that.
+Fewer tickets only counts if developers were helped. I have no satisfaction results to show that, and I would rather say so than imply it.
 
-## Most of the drop came from removing the reason for a second ticket | 09 · Reflection
+## What I took from it | 10 · Reflection
+
+Most of the drop came from removing the reason for a second ticket, not from a better form.
 
 1. **Sequence by dependency.** Finding first gave the case pages somewhere to be reached from. The case system gave the assistant somewhere to hand off to.
-2. **Change the model.** From "submit and wait" to "open a thread". Most of the drop came from removing the reason to raise a second ticket.
+2. **Change the model.** From "submit and wait" to "open a thread".
 3. **Structure carries the work.** Inside a design system I did not own, my leverage was what is shown, in what order, and whose move it is.
-4. **Measure next.** Satisfaction after an assistant answer, drop-off on the longer form, and how often resolved cases are re-opened.
+4. **Measure the rest of HEART next.** Satisfaction after an assistant answer, usage of the case thread and panel, drop-off on the longer form, and how often resolved cases are re-opened.
 
 ## Team flows, benchmark, user stories and form | Appendix
 

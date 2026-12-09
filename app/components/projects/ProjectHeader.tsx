@@ -46,7 +46,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
         />
         <Container className="pt-10 sm:pt-12">
           <p className="text-body-sm text-smoke">
-            {[project.client, title, category].filter(Boolean).join(" · ")}
+            {[project.client, title === project.headline ? undefined : title, category].filter(Boolean).join(" · ")}
           </p>
           <h1
             id="project-title"
