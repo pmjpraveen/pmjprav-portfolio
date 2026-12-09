@@ -3,7 +3,17 @@ import { getRealProjects } from "./content/projects";
 import { SITE_URL } from "./lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/side-projects", "/about", "/contact"].map((path) => ({ url: `${SITE_URL}${path}` }));
-  const projects = getRealProjects().map((project) => ({ url: `${SITE_URL}/work/${project.slug}` }));
+  const lastModified = new Date();
+  const pages = [
+    { path: "", priority: 1 },
+    { path: "/about", priority: 0.8 },
+    { path: "/side-projects", priority: 0.6 },
+    { path: "/contact", priority: 0.6 },
+  ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, lastModified, priority }));
+  const projects = getRealProjects().map((project) => ({
+    url: `${SITE_URL}/work/${project.slug}`,
+    lastModified,
+    priority: 0.9,
+  }));
   return [...pages, ...projects];
 }

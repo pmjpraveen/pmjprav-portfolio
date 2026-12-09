@@ -10,6 +10,7 @@ import {
   toNextProjectData,
 } from "../../../content/projects";
 import { pageMetadata } from "../../../lib/metadata";
+import { SITE_URL } from "../../../lib/site";
 import { withMarkdownContent } from "../../../lib/project-content";
 
 type PageProps = {
@@ -43,9 +44,36 @@ export default async function Page({ params }: PageProps) {
 
   const next = getNextRealProject(slug);
 
+  const url = `${SITE_URL}/work/${project.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: project.headline ?? project.title,
+        description: project.description,
+        url,
+        mainEntityOfPage: url,
+        image: `${url}/opengraph-image`,
+        inLanguage: "en",
+        author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Praveenkumar", url: SITE_URL },
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Work", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: project.title, item: url },
+        ],
+      },
+    ],
+  };
+
   // A direct visit shows the same as clicking through: the sheet over the work list.
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <WorkList />
       <ProjectOverlay key={slug} closeHref="/">
         <ProjectPage

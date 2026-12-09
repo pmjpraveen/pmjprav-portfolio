@@ -6,7 +6,7 @@ import { pageMetadata } from "../../lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Side projects",
   description:
-    "Along, a group-trip planner, and Knockout, a tournament app: products Praveenkumar designed and coded with AI, from the first screen to a live product.",
+    "Along, a group-trip planner, Knockout, a tournament app, and Wick, a trading workspace: products Praveenkumar designed and coded with AI, from the first screen to a live product.",
   path: "/side-projects",
 });
 

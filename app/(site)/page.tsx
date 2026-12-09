@@ -17,21 +17,34 @@ export const metadata: Metadata = {
 // Tells search engines who the site belongs to, so a search for the name
 // can show the person with their profiles.
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: "Praveenkumar",
   jobTitle: "Product designer and design engineer",
   description: SITE_DESCRIPTION,
   url: SITE_URL,
   image: `${SITE_URL}/images/photo.png`,
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  knowsAbout: ["Product design", "UX design", "Design systems", "Enterprise software", "Developer tools"],
   sameAs: SOCIAL_LINKS.map((link) => link.href),
 };
+
+const website = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en",
+  publisher: { "@id": `${SITE_URL}/#person` },
+};
+
+const graph = { "@context": "https://schema.org", "@graph": [person, website] };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
       <WorkList />
     </>
   );

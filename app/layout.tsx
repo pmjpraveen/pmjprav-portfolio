@@ -38,6 +38,24 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: "Praveenkumar", url: SITE_URL }],
   creator: "Praveenkumar",
+  category: "design",
+  keywords: [
+    "Praveenkumar",
+    "product designer",
+    "UX designer",
+    "design engineer",
+    "Bengaluru",
+    "enterprise UX",
+    "developer console design",
+    "design portfolio",
+    "case studies",
+  ],
+  // Allow full-size image previews and long snippets in results.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   // Pages set their own share text (app/lib/metadata.ts); this is the fallback.
   openGraph: {
     type: "website",
