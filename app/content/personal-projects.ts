@@ -4,9 +4,10 @@ export type PersonalProject = {
   title: string;
   category: string;
   description: string;
-  url: string;
+  /** Omit for a private project: no link is shown. */
+  url?: string;
   /** Shown as the link label, e.g. "Visit getalong.xyz". */
-  host: string;
+  host?: string;
   thumbnail: string;
   imageAlt: string;
   platform?: string;
@@ -49,5 +50,15 @@ export const personalProjects: PersonalProject[] = [
     host: "knockout-nu.vercel.app",
     thumbnail: "/projects/knockout/tile.webp",
     imageAlt: "Knockout, the tournament app: the log-in screen",
+  },
+  {
+    slug: "wicktrade",
+    number: "03",
+    title: "Wick",
+    category: "Web app · Trading",
+    description:
+      "A trading workspace for Indian markets. Candlestick charts, indicators and a live news and filings feed for the same symbol sit side by side on one screen.",
+    thumbnail: "/projects/wicktrade/tile.webp",
+    imageAlt: "Wick, the trading app: a Nifty 50 candlestick chart with indicators beside a news feed",
   },
 ];

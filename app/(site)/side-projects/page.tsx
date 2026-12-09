@@ -25,7 +25,8 @@ export default function SideProjectsPage() {
               image={project.thumbnail}
               imageAlt={project.imageAlt}
               description={project.description}
-              link={{ href: project.url, label: `Visit ${project.host}` }}
+              link={project.url ? { href: project.url, label: `Visit ${project.host}` } : undefined}
+              note={project.url ? undefined : "Private project"}
               priority={i === 0}
             />
           </li>

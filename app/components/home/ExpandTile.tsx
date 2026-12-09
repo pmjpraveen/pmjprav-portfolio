@@ -8,6 +8,8 @@ type ExpandTileProps = Omit<TileFaceProps, "mediaRef" | "hint"> & {
   image: string;
   description?: string;
   link?: { href: string; label: string };
+  /** Shown in place of the link when there is nothing public to visit. */
+  note?: string;
 };
 
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
@@ -36,7 +38,7 @@ function toKeyframe(box: Box) {
  * A tile that grows from where it sits into a near-full-screen viewer and
  * shrinks back on close (Escape, the Close button, or a click outside).
  */
-export function ExpandTile({ description, link, ...face }: ExpandTileProps) {
+export function ExpandTile({ description, link, note, ...face }: ExpandTileProps) {
   const [open, setOpen] = useState(false);
   const mediaRef = useRef<HTMLSpanElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -176,6 +178,8 @@ export function ExpandTile({ description, link, ...face }: ExpandTileProps) {
                 >
                   {link.label} ↗<span className="sr-only"> (opens in a new tab)</span>
                 </a>
+              ) : note ? (
+                <span className="rounded-full border border-[#efe8da]/30 px-4 py-2 text-body-sm text-[#b4ad9f]">{note}</span>
               ) : null}
               <button
                 type="button"
