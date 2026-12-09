@@ -352,7 +352,7 @@ export const projects: Project[] = [
     title: "Comments in a Digital Dashboard",
     category: "Enterprise · ERP",
     description:
-      "Comments in Honeywell's internal dashboard were hard to find and hard to understand, so new users struggled to get started. I led the redesign into a simpler, more organised layout.",
+      "Users of Honeywell's internal dashboard kept leaving it for email and chat to talk about the numbers. I redesigned comments around the widget, and usability rose to 90%.",
     role: "Lead Designer",
     year: "2023",
     layout: "offset",
@@ -375,14 +375,10 @@ export const projects: Project[] = [
       ],
       meta: [
         { label: "Product", value: "Internal ERP dashboard, HCE" },
-        { label: "Under NDA", value: "Detail on request" },
+        { label: "Role", value: "Sole designer" },
       ],
     },
-    // Story lives in app/content/work/honeywell-comments.md. Under NDA.
-    externalCaseStudy: {
-      label: "Open project file",
-      url: "https://www.figma.com/deck/9D599SrWHZOJ1bP1Yjh9ZY/Digital-Dashboard?node-id=1-42&viewport=-109%2C-41%2C0.52&t=AHnTHauv0JKAv4ql-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
-    },
+    // Story lives in app/content/work/honeywell-comments.md.
     thumbnail: "/projects/honeywell-comments/tile.webp",
     imageAlt: "Honeywell Digital Dashboard: the overview with KPI cards, scorecard and release timeline",
     heroVisual: {

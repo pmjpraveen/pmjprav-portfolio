@@ -1,26 +1,32 @@
-## The app was hard to find your way around, and slow to create in | 01 · Problem
+## Kavya just wants to make a pitch | Meet Kavya
+
+Nytro's pitch app was built for people like Kavya, a new user learning the product from scratch. She is illustrative, a composite of the users and feedback the Customer Success team gathered, not a real person. I kept her in mind through every screen.
+
+![Kavya, a new user of the pitch app](/projects/nytro-pitch/illus-persona.png "Persona · Kavya is illustrative.")
+
+## Four things stood in her way | Her struggles
 
 ![Four problems: hard to find, slow to create, no customisation, no reports](/projects/nytro-pitch/illus-problems.png "Illustration · Four problems, each one making the product harder to learn.")
 
-1. **Hard to find.** The layout was confusing, so people struggled to find important features.
+1. **Hard to find.** The layout was confusing, so she struggled to find important features.
 2. **Slow to create.** Authors had trouble creating content, which made the product harder for new users to learn.
-3. **No customisation.** Users couldn't customise anything.
+3. **No customisation.** She couldn't customise anything.
 4. **No reports.** There were no reports.
 
-## Design by hypothesis: form a view, test it, refine it | 02 · Process
+## Form a view, test it, refine it | How I worked
 
 ![Five steps: analysis, information architecture, wireframes and prototype, usability testing, visual design and style guide](/projects/nytro-pitch/illus-process.png "Illustration · Each test fed back into the design.")
 
-1. **Analysis.** The Customer Success team gathered customer feedback on the challenges users faced.
+1. **Analysis.** The Customer Success team gathered customer feedback on the challenges users like Kavya faced.
 2. **Information architecture.** Using that feedback, I redesigned the layout and content to put user needs first.
 3. **Wireframes and prototype.** I sketched the new design, refined it from user feedback, then built a detailed prototype to test.
 4. **Usability testing.** I tested with my team, the Customer Success team and a range of users, and improved the design from their feedback.
 5. **Style guide.** I defined a consistent look, covering colour, type and icons, and wrote a guide to keep it consistent in later updates.
 
-## Three core areas, rebuilt | 03 · Redesign
+## Three areas rebuilt for Kavya | The redesign
 
 ::: rows
-Problem | Inconsistent actions, unstructured cards and reports that didn't explain themselves.
+Problem | Inconsistent actions, unstructured cards and reports that didn't explain themselves, so Kavya couldn't find her way.
 Decision | Redesign the three areas that changed most: the pitch overview, categories and reports.
 Outcome | Features are easier to find, and the content creation flow is shorter.
 :::
@@ -63,7 +69,7 @@ Because | Showing both dates needed a reason, so each stays only where it's need
 - On the overall pitch report, KPI names did not say what each KPI measured.
 - On an individual submission, the section cards were not informative. The page looked empty, then a sudden "53%" appeared in the corner, so content felt detached.
 
-## 84% engagement, and CSAT up 26% | 04 · Impact
+## 84% engagement, and CSAT up 26% | The result
 
 ![84% engagement, CSAT up 26% from a 34% baseline, and three changes behind them](/projects/nytro-pitch/illus-results.png "Illustration · Easier to find, faster to make, more to engage with.")
 
@@ -75,7 +81,7 @@ Because | Showing both dates needed a reason, so each stays only where it's need
 > “With our fresh visual branding and refined language, the pitch app distinctly encapsulates the essence of both our current and target customer base, as well as our core values.”
 > — Ravish Kamath, Founder and CEO, Nytro.ai
 
-## Start from what customers say | 05 · Reflection
+## Start from what customers say | Takeaways
 
 1. **Start from what customers say.** The redesign began with the feedback Customer Success gathered from customers.
 2. **Test with more than one group.** My team, Customer Success and a range of users all tested it, and each round improved the design.
