@@ -349,41 +349,55 @@ export const projects: Project[] = [
     slug: "honeywell-comments",
     client: "Honeywell",
     number: "05",
-    title: "Comments in a Digital Dashboard",
+    title: "Comments in the Executive Leadership Meeting Platform",
     category: "Enterprise · ERP",
     description:
-      "Users of Honeywell's internal dashboard kept leaving it for email and chat to talk about the numbers. I redesigned comments around the widget, and usability rose to 90%.",
+      "Users of Honeywell's Executive Leadership Meeting Platform kept leaving it for email and chat to talk about the numbers. I redesigned comments around the widget, and usability rose to 90%.",
     role: "Lead Designer",
     year: "2023",
     layout: "offset",
     featured: true,
     meta: { team: "9", platform: "Web · ERP" },
-    headline: "Making comments in a $1.6B business dashboard easy to find and use",
+    headline: "Making comments in a $1.6B leadership platform easy to find and use",
     tint: "#2b2829", // charcoal; the cover's red glow is kept out of the page
     stats: [
-      { value: "$1.6B", label: "business run on this dashboard" },
-      { value: "9", label: "people on the team" },
+      { value: "90%", label: "usability, up 36%" },
+      { value: "72%", label: "user engagement, up 52%" },
+      { value: "8.6", label: "CSAT, up 3.2" },
     ],
     glance: {
       groups: [
         {
+          tags: ["Product thinking"],
+          items: [
+            "Put **the widget in the comment itself**, so every comment about a number stays beside it, and users stop leaving for email and chat.",
+          ],
+        },
+        {
+          tags: ["Design craft"],
+          items: [
+            "Failed the first usability test, then **redesigned around what testers did**. 9 of 10 completed the task on the retest.",
+            "Chose a **flat view over threads**, and added a personal view of each user's own comments.",
+          ],
+        },
+        {
           tags: ["Collaboration"],
           items: [
-            "Designed for **the key personas**, then iterated with the developers to bring it to life.",
+            "Worked with **five developers, a program manager and two stakeholders** to bring it to life.",
           ],
         },
       ],
       meta: [
-        { label: "Product", value: "Internal ERP dashboard, HCE" },
+        { label: "Product", value: "Executive Leadership Meeting Platform, HCE" },
         { label: "Role", value: "Sole designer" },
       ],
     },
     // Story lives in app/content/work/honeywell-comments.md.
     thumbnail: "/projects/honeywell-comments/tile.webp",
-    imageAlt: "Honeywell Digital Dashboard: the overview with KPI cards, scorecard and release timeline",
+    imageAlt: "Honeywell Executive Leadership Meeting Platform: the overview with KPI cards, scorecard and release timeline",
     heroVisual: {
       src: "/projects/honeywell-comments/tile.webp",
-      alt: "Honeywell Digital Dashboard: the overview with KPI cards, scorecard and release timeline",
+      alt: "Honeywell Executive Leadership Meeting Platform: the overview with KPI cards, scorecard and release timeline",
     },
   },
 ];

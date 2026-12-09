@@ -11,7 +11,7 @@ SPECS["illus-persona"] = {
    <div class="box l stack" style="padding:30px;min-height:470px;justify-content:flex-start">
      <div style="width:96px;height:96px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font:700 52px/1 Kalam,cursive;margin-bottom:22px">A</div>
      <span class="hd" style="font-size:34px;font-weight:500;letter-spacing:-.02em">Ananya Iyer</span>
-     <span class="sub" style="font-size:20px;margin:6px 0 26px;color:var(--ink)">A GBE leader using the Digital Dashboard</span>
+     <span class="sub" style="font-size:20px;margin:6px 0 26px;color:var(--ink)">A GBE leader on the Executive Leadership Meeting Platform</span>
      <span class="k">Her question</span>
      <span class="sub" style="font-size:19px;color:var(--ink)">How can I see the offerings data for my specific GBEs?</span></div>
    <div style="display:grid;gap:24px">
@@ -19,7 +19,7 @@ SPECS["illus-persona"] = {
      <div class="box o stack" style="padding:24px 28px"><span class="k">She’s frustrated by</span><span style="font-size:23px">Comments that say too little, so she goes back to email and chat threads.</span></div>
      <div class="box b stack" style="padding:24px 28px"><span class="k">She needs from comments</span><span style="font-size:23px">To see which widget a comment is about, follow the threads, and find where she has already commented.</span></div></div>
   </div>`,
-  after: `<p class="note" style="margin:34px 0 0;font-size:19px">Ananya is a composite of the dashboard’s users, not a real person.</p>`,
+  after: `<p class="note" style="margin:34px 0 0;font-size:19px">Ananya is a composite of the platform’s users, not a real person.</p>`,
 };
 
 /* ---------- challenge ---------- */

@@ -1,8 +1,10 @@
 ## Ananya has the data, and no place to discuss it | Meet Ananya
 
-Honeywell's Digital Dashboard brings business, technology and commercial data into one place, so leaders can follow milestones, revenue targets and KPIs. It has views for executives, for GBE leaders and for offering leaders. Ananya is one of them: illustrative, a composite of the dashboard's users, not a real person. I kept her in mind through every decision.
+Honeywell's Executive Leadership Meeting Platform brings business, technology and commercial data into one place, so leaders can follow milestones, revenue targets and KPIs. It has views for executives, for GBE leaders and for offering leaders. Ananya is one of them: illustrative, a composite of the dashboard's users, not a real person. I kept her in mind through every decision.
 
-![Ananya, a GBE leader using the Digital Dashboard](/projects/honeywell-comments/illus-persona.png "Persona · Ananya is illustrative.")
+![The Executive Leadership Meeting Platform overview, with KPI cards, a commercial scorecard and a release timeline](/projects/honeywell-comments/hero.png "The platform overview. Click to enlarge.")
+
+![Ananya, a GBE leader using the Executive Leadership Meeting Platform](/projects/honeywell-comments/illus-persona.png "Persona · Ananya is illustrative.")
 
 ::: rows
 Team | One designer (me), five developers, one program manager and two stakeholders.
@@ -29,6 +31,8 @@ Competitors usually merged a rich text editor with categories, and many used fil
 The hard questions weren't visual. Should a comment show its widget name, and how much information is too much? I tried user names, headshots, widget names, tags and filters. The design also had to stay flexible for widget elements, user details, status and content we might add later.
 
 Most of what I read covered comment structure and reply formats, and ignored comments at the widget and element level, which was the part we needed. And site infrastructure meant advanced filters and topic tags couldn't ship at launch, because the data needed extensive clean-up first.
+
+![Comment design frames across versions 3, 4 and 5, and the My Comments space](/projects/honeywell-comments/iterations.png "Comment frames across versions 3 to 5, and My Comments. Click to enlarge.")
 
 ## We failed the first usability test | Testing
 
@@ -71,7 +75,3 @@ After launch, users from different verticals and business units, including Honey
 1. **Test before you trust the pattern.** A familiar dropdown still failed with real users, and the failure pointed to the fix.
 2. **Put the context where the conversation happens.** Tying a comment to its widget kept people in the product instead of sending them to email.
 3. **Show less.** A flat view with names, replies and timestamps beat a fuller, more crowded one.
-
-## The dashboard in full | Appendix
-
-![The digital dashboard overview](/projects/honeywell-comments/hero.png "The digital dashboard overview. Click to enlarge.")
