@@ -179,7 +179,7 @@ export const projects: Project[] = [
     slug: "appstore-console",
     client: "Amazon",
     number: "02",
-    title: "App Submissions Workflow",
+    title: "Rebuilding app submission around parallel release tracks",
     category: "Developer Tools · Platform",
     description:
       "On Amazon's Appstore developer console, one version in review blocked every other submission, test builds included. I led the redesign, so a version in review no longer holds up the next one.",
