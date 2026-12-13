@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const IGNORE = "analytics:ignore";
+export const IGNORE = "analytics:ignore";
 
 function send(data: Record<string, unknown>) {
   navigator.sendBeacon("/api/track", JSON.stringify(data));
@@ -40,14 +40,7 @@ export function Tracker() {
   const path = usePathname();
 
   useEffect(() => {
-    if (path === "/analytics") {
-      // Whoever opens the dashboard is the owner: stop counting this browser.
-      try {
-        localStorage.setItem(IGNORE, "1");
-      } catch {}
-      return;
-    }
-    if (ignored()) return;
+    if (path === "/analytics" || ignored()) return;
 
     let since = document.visibilityState === "visible" ? Date.now() : 0;
     let finished = false;

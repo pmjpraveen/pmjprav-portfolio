@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { IgnoreThisBrowser } from "../components/analytics/IgnoreThisBrowser";
 import { Container } from "../components/container";
 import { getReport, hasStore } from "../lib/analytics";
+import { isSignedIn } from "./auth";
+import { PasswordModal } from "./PasswordModal";
 
 export const metadata: Metadata = { title: "Analytics", robots: { index: false, follow: false } };
 
@@ -43,8 +46,12 @@ function List({ title, rows, note }: { title: string; note?: string; rows: { lab
   );
 }
 
-export default async function AnalyticsPage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
-  const requested = Number((await searchParams).days);
+export default async function AnalyticsPage({ searchParams }: { searchParams: Promise<{ days?: string; error?: string }> }) {
+  const params = await searchParams;
+  // Checked before any data is read.
+  if (!(await isSignedIn())) return <PasswordModal failed={Boolean(params.error)} />;
+
+  const requested = Number(params.days);
   const days = RANGES.includes(requested) ? requested : 30;
 
   let report: Awaited<ReturnType<typeof getReport>> | null = null;
@@ -62,6 +69,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
   return (
     <Container as="main" className="flex max-w-[60rem] flex-col gap-16 py-16">
+      <IgnoreThisBrowser />
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <Link href="/" className="text-meta text-smoke hover:text-ink">← Portfolio</Link>
