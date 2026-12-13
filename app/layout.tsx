@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Kalam } from "next/font/google";
 import localFont from "next/font/local";
+import { Tracker } from "./components/analytics/Tracker";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "./lib/metadata";
 import { SITE_URL } from "./lib/site";
 import "./globals.css";
@@ -102,6 +103,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         {children}
         {modal}
+        <Tracker />
       </body>
     </html>
   );

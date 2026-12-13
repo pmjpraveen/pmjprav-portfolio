@@ -20,6 +20,7 @@ export function BookingButton({ href, external }: BookingButtonProps) {
   return (
     <a
       href={href}
+      data-track="booking"
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") playCtaSound();
