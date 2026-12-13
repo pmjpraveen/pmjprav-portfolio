@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { PIXEL_BUTTON, PixelArrow } from "../components/ui/pixel-button";
 import { signIn } from "./auth";
 
 async function unlock(form: FormData) {
@@ -44,11 +45,9 @@ export function PasswordModal({ failed }: { failed: boolean }) {
                 That password isn’t right. Try again.
               </p>
             ) : null}
-            <button
-              type="submit"
-              className="mt-4 rounded-full bg-ink px-6 py-2.5 text-body-sm text-eggshell transition-opacity duration-150 ease-ui hover:opacity-85"
-            >
+            <button type="submit" className={`${PIXEL_BUTTON} mt-4`}>
               Unlock
+              <PixelArrow />
             </button>
           </form>
         ) : (
