@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BackLink } from "./BackLink";
 import { IgnoreThisBrowser } from "../components/analytics/IgnoreThisBrowser";
 import { Container } from "../components/container";
 import { getReport, hasStore } from "../lib/analytics";
@@ -71,7 +72,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     <Container as="main" className="flex max-w-[60rem] flex-col gap-12 py-16">
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <Link href="/" className="text-meta text-smoke hover:text-ink">← Portfolio</Link>
+          <BackLink>Portfolio</BackLink>
           <h1 className="mt-4 text-heading">Are people looking?</h1>
         </div>
         <nav aria-label="Date range" className="flex gap-2">

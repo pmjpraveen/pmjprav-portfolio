@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BackLink } from "./BackLink";
+import { Signature } from "../components/home/Signature";
 import { PIXEL_BUTTON, PixelArrow } from "../components/ui/pixel-button";
 import { signIn } from "./auth";
 
@@ -19,8 +20,9 @@ export function PasswordModal({ failed }: { failed: boolean }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="unlock-title"
-        className="w-full max-w-sm rounded-large bg-eggshell p-8"
+        className="flex w-full max-w-sm flex-col rounded-large bg-eggshell p-8"
       >
+        <Signature className="mb-6 h-12 w-auto self-start" />
         <h1 id="unlock-title" className="text-heading-sm">
           Analytics
         </h1>
@@ -53,9 +55,7 @@ export function PasswordModal({ failed }: { failed: boolean }) {
         ) : (
           <p className="mt-2 text-body-sm text-smoke">Set ANALYTICS_PASSWORD in Vercel, then redeploy.</p>
         )}
-        <Link href="/" className="mt-4 block text-center text-meta text-smoke hover:text-ink">
-          ← Back to portfolio
-        </Link>
+        <BackLink className="mt-4 self-center">Back to portfolio</BackLink>
       </div>
     </main>
   );
