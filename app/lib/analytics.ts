@@ -90,7 +90,11 @@ export async function getReport(days: number) {
 
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
+  // Counted apart from `visits`, which also holds visits from before this metric.
+  const landed = totals.get("landed") ?? 0;
+
   return {
+    bounceRate: landed ? Math.max(0, 1 - (totals.get("explored") ?? 0) / landed) : null,
     daily: daily.reverse(),
     visitors: sum(visitors.slice(0, days)),
     previousVisitors: sum(visitors.slice(days)),

@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
   const body: unknown = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return done;
-  const { type, path, visit, source, action, seconds, finished } = body as Record<string, unknown>;
+  const { type, path, visit, explored, source, action, seconds, finished } = body as Record<string, unknown>;
   if (typeof path !== "string" || !isTrackedPath(path)) return done;
 
   const hit: Hit = { fields: [] };
@@ -21,11 +21,12 @@ export async function POST(request: Request) {
     hit.fields.push(["views", 1], [`p:${path}`, 1]);
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
     hit.visitor = `${ip}|${agent}`;
+    if (explored === true) hit.fields.push(["explored", 1]);
     if (visit === true) {
       const from = typeof source === "string" && /^[\w.-]{1,60}$/.test(source) ? source.toLowerCase() : "direct";
       const country = request.headers.get("x-vercel-ip-country") ?? "";
       const deviceType = /ipad|tablet/i.test(agent) ? "Tablet" : /mobi|android|iphone/i.test(agent) ? "Mobile" : "Desktop";
-      hit.fields.push(["visits", 1], [`r:${from}`, 1], [`dev:${deviceType}`, 1]);
+      hit.fields.push(["visits", 1], ["landed", 1], [`r:${from}`, 1], [`dev:${deviceType}`, 1]);
       if (/^[A-Z]{2}$/.test(country)) hit.fields.push([`c:${country}`, 1]);
     }
   } else if (type === "leave") {

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export const IGNORE = "analytics:ignore";
 
@@ -9,13 +9,22 @@ function send(data: Record<string, unknown>) {
   navigator.sendBeacon("/api/track", JSON.stringify(data));
 }
 
-/** Storage can be blocked; then every page view just counts as its own visit. */
-function firstViewOfVisit(): boolean {
+/**
+ * A visit is one browser tab. `explored` is sent once, when the visit reaches a
+ * second page. Storage can be blocked; then every view counts as its own visit.
+ */
+function visitStep(path: string): { visit: boolean; explored: boolean } {
   try {
-    if (sessionStorage.getItem("analytics:visit")) return false;
-    sessionStorage.setItem("analytics:visit", "1");
+    const landing = sessionStorage.getItem("analytics:visit");
+    if (landing !== null) {
+      // "" once counted; "1" is left over from before the landing page was kept.
+      const explored = landing.startsWith("/") && landing !== path;
+      if (explored) sessionStorage.setItem("analytics:visit", "");
+      return { visit: false, explored };
+    }
+    sessionStorage.setItem("analytics:visit", path);
   } catch {}
-  return true;
+  return { visit: true, explored: false };
 }
 
 /** `?ref=linkedin` on a shared link wins over the browser's referrer. */
@@ -38,8 +47,19 @@ function ignored(): boolean {
 /** Counts page views, time on page, reading to the end, and the main actions. */
 export function Tracker() {
   const path = usePathname();
+  // A case study opens as a sheet over the current page, which never goes away.
+  const trail = useRef({ path: "", beneath: "", returning: false });
 
   useEffect(() => {
+    const step = trail.current;
+    if (step.path !== path) {
+      const isCaseStudy = path.startsWith("/work/");
+      if (isCaseStudy && step.path && !step.path.startsWith("/work/")) step.beneath = step.path;
+      step.returning = !isCaseStudy && path === step.beneath;
+      if (!isCaseStudy) step.beneath = "";
+      step.path = path;
+    }
+
     if (path === "/analytics" || ignored()) return;
 
     let since = document.visibilityState === "visible" ? Date.now() : 0;
@@ -50,8 +70,10 @@ export function Tracker() {
     // Deferred, so React's development double-mount counts once.
     const timer = setTimeout(() => {
       viewed = true;
-      const visit = firstViewOfVisit();
-      send({ type: "view", path, visit, source: visit ? source() : undefined });
+      // Closing a case study isn't a new view; time on the page still adds up.
+      if (step.returning) return;
+      const { visit, explored } = visitStep(path);
+      send({ type: "view", path, visit, explored, source: visit ? source() : undefined });
     });
 
     function flush() {

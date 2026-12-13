@@ -96,7 +96,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 }
 
 function Report({ report, days }: { report: Awaited<ReturnType<typeof getReport>>; days: number }) {
-  const { visitors, previousVisitors, visits, views, seconds, daily, pages } = report;
+  const { bounceRate, visitors, previousVisitors, visits, views, seconds, daily, pages } = report;
   const peak = Math.max(1, ...daily.map((d) => d.visitors));
   const change = previousVisitors ? Math.round(((visitors - previousVisitors) / previousVisitors) * 100) : null;
   const caseStudyViews = pages.filter((p) => p.finished !== null).reduce((sum, p) => sum + p.views, 0);
@@ -110,16 +110,18 @@ function Report({ report, days }: { report: Awaited<ReturnType<typeof getReport>
     ["Visitors", number.format(visitors)],
     ["Visits", number.format(visits)],
     ["Page views", number.format(views)],
+    ["Bounce rate", bounceRate === null ? "–" : `${Math.round(bounceRate * 100)}%`],
     ["Pages per visit", visits ? (views / visits).toFixed(1) : "0"],
     ["Time per page", duration(views ? Math.round(seconds / views) : 0)],
     ["Case study views", number.format(caseStudyViews)],
+    ["Read to the end", caseStudyViews ? `${Math.round((pages.reduce((sum, p) => sum + (p.finished ?? 0) * p.views, 0) / caseStudyViews) * 100)}%` : "–"],
   ];
 
   return (
     <>
       <div>
         <p className="text-body-lg">{answer}</p>
-        <dl className="mt-6 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 sm:grid-cols-4">
           {stats.map(([label, value]) => (
             <div key={label} className="border-t border-stone py-4">
               <dt className="text-meta text-smoke">{label}</dt>
@@ -196,7 +198,7 @@ function Report({ report, days }: { report: Awaited<ReturnType<typeof getReport>
       </div>
 
       <p className="text-meta text-smoke">
-        No cookies and no personal data. A visitor is counted once per day, so someone who returns on another day counts
+        Bounce rate is the share of visits that saw one page and no other. No cookies and no personal data. A visitor is counted once per day, so someone who returns on another day counts
         again. Days are India time.
       </p>
     </>
