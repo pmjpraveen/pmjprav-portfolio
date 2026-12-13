@@ -230,8 +230,11 @@
   margin: 0;
   padding: 3.5rem 1.25rem 2.5rem;
   border: 0;
-  background: color-mix(in srgb, var(--color-eggshell) 97%, transparent);
-  color: var(--color-ink);
+  /* A dark, even scrim: the case-study text behind it must not show through. */
+  background: rgb(19 19 19 / 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: #efe8da;
   overflow: auto;
 }
 .lightbox[open] {
@@ -255,7 +258,7 @@
   text-align: center;
   font-family: var(--font-mono);
   font-size: var(--text-meta);
-  color: var(--color-smoke);
+  color: #b4ad9f;
 }
 .lightbox-close {
   position: fixed;
@@ -263,10 +266,10 @@
   right: 1.25rem;
   padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
-  background: var(--color-warm-taupe);
+  background: #efe8da;
   font-family: var(--font-mono);
   font-size: var(--text-body-sm);
-  color: var(--color-ink);
+  color: #1c1c1c;
 }
 @keyframes lightbox-in {
   from {
