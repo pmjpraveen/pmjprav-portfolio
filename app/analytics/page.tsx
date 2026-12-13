@@ -68,8 +68,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   }
 
   return (
-    <Container as="main" className="flex max-w-[60rem] flex-col gap-16 py-16">
-      <IgnoreThisBrowser />
+    <Container as="main" className="flex max-w-[60rem] flex-col gap-12 py-16">
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <Link href="/" className="text-meta text-smoke hover:text-ink">← Portfolio</Link>
@@ -88,6 +87,8 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           ))}
         </nav>
       </header>
+
+      <IgnoreThisBrowser />
 
       {report ? <Report report={report} days={days} /> : <p className="border-y border-stone py-6">{problem}</p>}
     </Container>
@@ -196,7 +197,7 @@ function Report({ report, days }: { report: Awaited<ReturnType<typeof getReport>
 
       <p className="text-meta text-smoke">
         No cookies and no personal data. A visitor is counted once per day, so someone who returns on another day counts
-        again. Days are India time. This browser is not counted.
+        again. Days are India time.
       </p>
     </>
   );
