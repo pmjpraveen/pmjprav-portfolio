@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
   const body: unknown = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return done;
-  const { type, path, visit, explored, source, action, seconds, finished } = body as Record<string, unknown>;
+  const { type, path, visit, explored, touch, source, action, seconds, finished } = body as Record<string, unknown>;
   if (typeof path !== "string" || !isTrackedPath(path)) return done;
 
   const hit: Hit = { fields: [] };
@@ -25,7 +25,9 @@ export async function POST(request: Request) {
     if (visit === true) {
       const from = typeof source === "string" && /^[\w.-]{1,60}$/.test(source) ? source.toLowerCase() : "direct";
       const country = request.headers.get("x-vercel-ip-country") ?? "";
-      const deviceType = /ipad|tablet/i.test(agent) ? "Tablet" : /mobi|android|iphone/i.test(agent) ? "Mobile" : "Desktop";
+      // Android tablets leave "Mobile" out of their user agent; iPads pose as Macs.
+      const isTablet = /ipad|tablet/i.test(agent) || (/android/i.test(agent) && !/mobi/i.test(agent)) || (/macintosh/i.test(agent) && touch === true);
+      const deviceType = isTablet ? "Tablet" : /mobi|iphone/i.test(agent) ? "Mobile" : "Desktop";
       hit.fields.push(["visits", 1], ["landed", 1], [`r:${from}`, 1], [`dev:${deviceType}`, 1]);
       if (/^[A-Z]{2}$/.test(country)) hit.fields.push([`c:${country}`, 1]);
     }

@@ -9,28 +9,51 @@ function send(data: Record<string, unknown>) {
   navigator.sendBeacon("/api/track", JSON.stringify(data));
 }
 
+const VISIT = "analytics:visit";
+const IDLE_LIMIT = 30 * 60 * 1000;
+
+type Visit = { last: number; landing: string; tag: string };
+
+/** The tag on a shared link: `?ref=linkedin` or `utm_source`. */
+function linkTag(): string {
+  const params = new URLSearchParams(location.search);
+  return params.get("ref") ?? params.get("utm_source") ?? "";
+}
+
 /**
- * A visit is one browser tab. `explored` is sent once, when the visit reaches a
+ * A visit lasts until 30 quiet minutes pass, across tabs; a differently tagged
+ * link starts a new one. `explored` is sent once, when the visit reaches a
  * second page. Storage can be blocked; then every view counts as its own visit.
  */
 function visitStep(path: string): { visit: boolean; explored: boolean } {
   try {
-    const landing = sessionStorage.getItem("analytics:visit");
-    if (landing !== null) {
-      // "" once counted; "1" is left over from before the landing page was kept.
-      const explored = landing.startsWith("/") && landing !== path;
-      if (explored) sessionStorage.setItem("analytics:visit", "");
-      return { visit: false, explored };
-    }
-    sessionStorage.setItem("analytics:visit", path);
-  } catch {}
-  return { visit: true, explored: false };
+    const now = Date.now();
+    const tag = linkTag();
+    const saved = JSON.parse(localStorage.getItem(VISIT) ?? "null") as Visit | null;
+    const current = saved && now - saved.last < IDLE_LIMIT && (!tag || tag === saved.tag) ? saved : null;
+    // `landing` is emptied once the visit has explored.
+    const explored = Boolean(current?.landing && current.landing !== path);
+    const next = current
+      ? { ...current, last: now, landing: explored ? "" : current.landing }
+      : { last: now, landing: path, tag };
+    localStorage.setItem(VISIT, JSON.stringify(next));
+    return { visit: !current, explored };
+  } catch {
+    return { visit: true, explored: false };
+  }
 }
 
-/** `?ref=linkedin` on a shared link wins over the browser's referrer. */
+/** Time spent reading keeps the visit alive. */
+function keepVisitAlive() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(VISIT) ?? "null") as Visit | null;
+    if (saved) localStorage.setItem(VISIT, JSON.stringify({ ...saved, last: Date.now() }));
+  } catch {}
+}
+
+/** A tag on the link wins over the browser's referrer. */
 function source(): string {
-  const params = new URLSearchParams(location.search);
-  const tag = params.get("ref") ?? params.get("utm_source");
+  const tag = linkTag();
   if (tag) return tag;
   const referrer = URL.parse(document.referrer)?.hostname.replace(/^www\./, "");
   return referrer && referrer !== location.hostname ? referrer : "direct";
@@ -73,13 +96,16 @@ export function Tracker() {
       // Closing a case study isn't a new view; time on the page still adds up.
       if (step.returning) return;
       const { visit, explored } = visitStep(path);
-      send({ type: "view", path, visit, explored, source: visit ? source() : undefined });
+      // iPads identify as Macs; touch support gives them away.
+      const touch = navigator.maxTouchPoints > 1;
+      send({ type: "view", path, visit, explored, touch, source: visit ? source() : undefined });
     });
 
     function flush() {
       if (!viewed) return;
       const seconds = since ? (Date.now() - since) / 1000 : 0;
       since = 0;
+      keepVisitAlive();
       send({ type: "leave", path, seconds, finished: finished && !reported });
       reported ||= finished;
     }
@@ -95,6 +121,8 @@ export function Tracker() {
       if ((box.scrollTop + box.clientHeight) / box.scrollHeight > 0.9) finished = true;
     }
     function onClick(event: MouseEvent) {
+      // `auxclick` is for the middle button (open in new tab), not right-clicks.
+      if (event.type === "auxclick" && event.button !== 1) return;
       const element = (event.target as Element).closest<HTMLElement>("a, [data-track]");
       if (!element) return;
       const href = element.getAttribute("href") ?? "";
@@ -113,12 +141,14 @@ export function Tracker() {
     document.addEventListener("visibilitychange", onVisibility);
     document.addEventListener("scroll", onScroll, true);
     document.addEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
     return () => {
       clearTimeout(timer);
       if (document.visibilityState === "visible") flush();
       document.removeEventListener("visibilitychange", onVisibility);
       document.removeEventListener("scroll", onScroll, true);
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("auxclick", onClick, true);
     };
   }, [path]);
 
