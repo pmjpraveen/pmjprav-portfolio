@@ -176,6 +176,8 @@ Flat canvas colour, no background texture. Depth comes from 3D objects, hairline
 
 None. The Enigma loader, 3D objects, link sounds, custom cursor and dark theme were removed; the site is light-only, static and quiet. Do not reintroduce them, or `three`, `gsap` or `pullcord`.
 
+One small exception: the Wall of Portfolios badge on About tilts toward the mouse (CSS only, no libraries).
+
 The one exception: hovering the "Book an intro call" button with a mouse plays a short, quiet retro arpeggio (C E G C on a triangle wave), synthesised in `app/lib/cta-sound.ts` (no audio files). Do not add sounds anywhere else.
 
 ---

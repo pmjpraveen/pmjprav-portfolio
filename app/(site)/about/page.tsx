@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { PortfolioBadge } from "../../components/about/PortfolioBadge";
 import { ToolStack } from "../../components/about/ToolStack";
 import { Sticker, type Tool } from "../../components/Sticker";
 import { ABOUT } from "../../content/about";
@@ -93,19 +93,7 @@ export default function AboutPage() {
       <ToolStack {...ABOUT.toolStack} />
 
       {/* Hangs in the right margin where there is room, else closes the page. */}
-      <a
-        href="https://www.wallofportfolios.in/portfolios/praveenkumar-jogannavar/"
-        target="_blank"
-        rel="noreferrer"
-        className="w-24 self-start rounded-full xl:absolute xl:top-0 xl:left-full xl:ml-10"
-      >
-        <Image
-          src="/images/wall-of-portfolios-2026.webp"
-          alt="Featured on Wall of Portfolios, 2026"
-          width={96}
-          height={181}
-        />
-      </a>
+      <PortfolioBadge className="self-start xl:absolute xl:top-0 xl:left-full xl:ml-10" />
     </article>
   );
 }

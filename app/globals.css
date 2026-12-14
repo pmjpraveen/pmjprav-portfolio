@@ -589,3 +589,37 @@
     transition: none;
   }
 }
+
+/* Wall of Portfolios seal: the link holds still, the body inside it tilts. */
+.seal {
+  display: block;
+  width: 6rem;
+  border-radius: 9999px;
+  perspective: 500px;
+}
+.seal-body {
+  display: block;
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  /* Two hard offsets read as the plate's edge, the soft one as its shadow. */
+  filter: drop-shadow(0 1px 0 #b9c4cc) drop-shadow(0 1px 0 #a9b4bc) drop-shadow(0 4px 6px rgb(26 24 21 / 0.12));
+  transition: transform 0.4s ease-out, filter 0.4s ease-out;
+}
+.seal:hover .seal-body {
+  filter: drop-shadow(0 1px 0 #b9c4cc) drop-shadow(0 1px 0 #a9b4bc) drop-shadow(0 12px 14px rgb(26 24 21 / 0.2));
+  transition-duration: 0.1s;
+}
+.seal-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.7), transparent 60%);
+  mask-size: 100% 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.seal:hover .seal-glare {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-body { transform: none; }
+}
