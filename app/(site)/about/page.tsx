@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { ToolStack } from "../../components/about/ToolStack";
 import { Sticker, type Tool } from "../../components/Sticker";
@@ -52,7 +53,7 @@ export default function AboutPage() {
   const order = { next: 0 };
 
   return (
-    <article className="flex max-w-[35rem] flex-col gap-16">
+    <article className="relative flex max-w-[35rem] flex-col gap-16">
       <h1 className="sr-only">About Praveenkumar</h1>
 
       <div className="flex flex-col gap-4">
@@ -90,6 +91,21 @@ export default function AboutPage() {
       </List>
 
       <ToolStack {...ABOUT.toolStack} />
+
+      {/* Hangs in the right margin where there is room, else closes the page. */}
+      <a
+        href="https://www.wallofportfolios.in/portfolios/praveenkumar-jogannavar/"
+        target="_blank"
+        rel="noreferrer"
+        className="w-24 self-start rounded-full xl:absolute xl:top-0 xl:left-full xl:ml-10"
+      >
+        <Image
+          src="/images/wall-of-portfolios-2026.webp"
+          alt="Featured on Wall of Portfolios, 2026"
+          width={96}
+          height={181}
+        />
+      </a>
     </article>
   );
 }
