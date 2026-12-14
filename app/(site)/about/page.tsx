@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
+import { ToolStack } from "../../components/about/ToolStack";
+import { Sticker, type Tool } from "../../components/Sticker";
 import { ABOUT } from "../../content/about";
 import { pageMetadata } from "../../lib/metadata";
 
@@ -10,21 +12,27 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
+// Each sticker's resting tilt where it sits in the text.
+const TILTS: Partial<Record<Tool, number>> = { figma: -8, claudecode: 7, chatgpt: -6 };
+
 /**
  * `==phrase==` becomes a highlighter mark, so the key facts stand out on a
  * quick scan, drawn like a real highlighter pen (see .highlighter). `order`
  * numbers the marks down the page, so they are drawn one after another.
+ * `{figma}`, `{claudecode}` and `{chatgpt}` become that tool's sticker.
  */
 function withHighlights(text: string, order: { next: number }): ReactNode[] {
-  return text.split(/(==[^=]+==)/g).map((part, i) => {
+  return text.split(/(==[^=]+==|\{(?:figma|claudecode|chatgpt)\})/g).map((part, i) => {
     const match = /^==([^=]+)==$/.exec(part);
-    return match ? (
-      <mark key={i} className="highlighter font-hand" style={{ "--mark": order.next++ } as CSSProperties}>
-        {match[1]}
-      </mark>
-    ) : (
-      part
-    );
+    if (match) {
+      return (
+        <mark key={i} className="highlighter font-hand" style={{ "--mark": order.next++ } as CSSProperties}>
+          {match[1]}
+        </mark>
+      );
+    }
+    const tool = /^\{(figma|claudecode|chatgpt)\}$/.exec(part)?.[1] as Tool | undefined;
+    return tool ? <Sticker key={i} tool={tool} tilt={TILTS[tool] ?? 0} /> : part;
   });
 }
 
@@ -81,6 +89,7 @@ export default function AboutPage() {
         ))}
       </List>
 
+      <ToolStack {...ABOUT.toolStack} />
     </article>
   );
 }

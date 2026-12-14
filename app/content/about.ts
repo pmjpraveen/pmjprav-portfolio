@@ -1,13 +1,16 @@
+import type { Tool } from "../components/Sticker";
+
 // Every fact here is Praveenkumar's own, from his case studies and roles:
 // the outcomes, companies and products are documented elsewhere on the site.
 // The wording was tightened; nothing was invented.
 // ==text== marks a highlight for a quick scan; the About page renders it as <mark>.
+// {figma}, {claudecode} and {chatgpt} place that tool's sticker in the line.
 export const ABOUT = {
   eyebrow: "About",
   headline: "I'm a product designer and ",
   accent: "design engineer.",
   intro:
-    "I'm Praveenkumar, ==a product designer and design engineer== in Bengaluru. For ==more than eight years== I've designed the software people use to get their work done: ==developer consoles, enterprise dashboards== and the workflows inside them. I'm drawn to briefs that turn out to be symptoms, where the real fix sits in the structure underneath.",
+    "I'm Praveenkumar, ==a product designer and design engineer== {figma} in Bengaluru. For ==more than eight years== I've designed the software people use to get their work done: ==developer consoles, enterprise dashboards== and the workflows inside them. I'm drawn to briefs that turn out to be symptoms, where the real fix sits in the structure underneath.",
 
   facts: [
     { label: "Based in", value: "Bengaluru, India" },
@@ -58,7 +61,7 @@ export const ABOUT = {
     label: "Working with AI",
     paragraphs: [
       "==I design AI into products, and I use it to build them==. At Amazon I shaped the help assistant on the developer console: what it shows, and when it hands a developer to a person. With the assistant answering first, support cases fell by about 87%. At Honeywell I owned design for an ==AI-powered cybersecurity product==.",
-      "In my own work I use AI at every stage, from research and concepts to prototypes and working code, mostly with ==Claude Code and ChatGPT==. I write the rules that carry my standards, so Claude Code reviews and tests each feature as soon as it's built. The judgment stays with me: ==I still test every flow myself==, because a person catches what AI can't. Along, a group-trip planner, and Knockout, a tournament app, are the proof. I ==designed and coded both with AI==, from the first screen to a live product.",
+      "In my own work I use AI at every stage, from research and concepts to prototypes and working code, mostly with ==Claude Code== {claudecode} and ==ChatGPT== {chatgpt}. I write the rules that carry my standards, so Claude Code reviews and tests each feature as soon as it's built. The judgment stays with me: ==I still test every flow myself==, because a person catches what AI can't. Along, a group-trip planner, and Knockout, a tournament app, are the proof. I ==designed and coded both with AI==, from the first screen to a live product.",
     ],
   },
 
@@ -120,5 +123,15 @@ export const ABOUT = {
       },
       { title: "AI", items: ["Designing AI-powered products", "Building with Claude Code"] },
     ],
+  },
+  // The tools I named, drawn as stickers on the About page. Keys match the
+  // sticker art in public/images/stickers.
+  toolStack: {
+    label: "Tools stack",
+    groups: [
+      { title: "Design", tools: ["figma", "figjam", "sketch", "adobexd", "miro", "dovetail"] },
+      { title: "AI", tools: ["claudecode", "chatgpt", "claude"] },
+      { title: "Build", tools: ["antigravity", "visualstudiocode", "github", "vercel", "supabase", "googleanalytics"] },
+    ] as { title: string; tools: Tool[] }[],
   },
 };
