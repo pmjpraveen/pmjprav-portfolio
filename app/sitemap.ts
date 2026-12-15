@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/about", priority: 0.8 },
     { path: "/side-projects", priority: 0.6 },
+    { path: "/experiments", priority: 0.5 },
     { path: "/contact", priority: 0.6 },
   ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, lastModified, priority }));
   const projects = getRealProjects().map((project) => ({

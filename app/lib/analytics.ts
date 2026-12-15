@@ -17,6 +17,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/about": "About",
   "/contact": "Contact",
   "/side-projects": "Side projects",
+  "/experiments": "Experiments",
   ...Object.fromEntries(getRealProjects().map((p) => [`/work/${p.slug}`, p.title])),
 };
 

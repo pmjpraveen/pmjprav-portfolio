@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Ref } from "react";
 import type { ClientLogo } from "../../content/clients";
+import { CoverVideo } from "./CoverVideo";
 import { PreloadLink, type ImagePreload } from "./PreloadLink";
 
 export type TileFaceProps = {
@@ -12,6 +13,8 @@ export type TileFaceProps = {
   logo?: ClientLogo;
   image?: string;
   imageAlt?: string;
+  /** A looping cover, played over `image` (its poster). */
+  video?: string;
   priority?: boolean;
   /** Screen-reader hint added after the title, e.g. "(opens in a new tab)". */
   hint?: string;
@@ -31,7 +34,7 @@ export const tileClass =
  * aside beneath, and a soft frame that grows around it on hover or focus.
  * Wrap it in a link or button with `tileClass`.
  */
-export function TileFace({ title, aside, logo, image, imageAlt = "", priority, hint, mediaRef }: TileFaceProps) {
+export function TileFace({ title, aside, logo, image, imageAlt = "", video, priority, hint, mediaRef }: TileFaceProps) {
   return (
     <>
       <span
@@ -39,7 +42,9 @@ export function TileFace({ title, aside, logo, image, imageAlt = "", priority, h
         className="absolute -inset-2.5 -z-10 rounded-frame border border-stone opacity-0 shadow-[0_4px_20px_rgb(0_0_0/0.04)] transition-opacity duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-[:focus-visible:not([data-quiet])]:opacity-100 motion-reduce:transition-none"
       />
       <span ref={mediaRef} className="relative block aspect-[5/3] overflow-hidden rounded-card bg-warm-taupe">
-        {image ? (
+        {image && video ? (
+          <CoverVideo src={video} poster={image} label={imageAlt} />
+        ) : image ? (
           <Image
             src={image}
             alt={imageAlt}

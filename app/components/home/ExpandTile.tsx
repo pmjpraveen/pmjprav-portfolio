@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { CoverVideo } from "./CoverVideo";
 import { TileFace, tileClass, type TileFaceProps } from "./HomeTile";
 
 type ExpandTileProps = Omit<TileFaceProps, "mediaRef" | "hint"> & {
@@ -157,7 +158,11 @@ export function ExpandTile({ description, link, note, ...face }: ExpandTileProps
           <div ref={scrimRef} onClick={close} aria-hidden="true" className="absolute inset-0 cursor-zoom-out bg-[rgb(20_20_20/0.8)] backdrop-blur-md" />
 
           <div ref={frameRef} className="fixed overflow-hidden rounded-card bg-warm-taupe">
-            <Image src={face.image} alt={face.imageAlt ?? ""} fill sizes="100vw" className="object-cover" />
+            {face.video ? (
+              <CoverVideo src={face.video} poster={face.image} label={face.imageAlt ?? ""} />
+            ) : (
+              <Image src={face.image} alt={face.imageAlt ?? ""} fill sizes="100vw" className="object-cover" />
+            )}
           </div>
 
           <div
