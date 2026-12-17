@@ -178,7 +178,7 @@ None. The Enigma loader, 3D objects, link sounds, custom cursor and dark theme w
 
 One small exception: the Wall of Portfolios badge on About tilts toward the mouse (CSS only, no libraries).
 
-The one exception: hovering the "Book an intro call" button with a mouse plays a short, quiet retro arpeggio (C E G C on a triangle wave), synthesised in `app/lib/cta-sound.ts` (no audio files). Do not add sounds anywhere else.
+The one exception: hovering the "Book an intro call" button with a mouse plays a short, quiet retro arpeggio (C E G C on a triangle wave), synthesised in `app/lib/cta-sound.ts` (no audio files). The second exception: hovering the Email, LinkedIn and GitHub icons in the sidebar makes a short tick, and clicking a project tile plays a soft press and release, both synthesised in `app/lib/ui-sound.ts`. Do not add sounds anywhere else.
 
 ---
 

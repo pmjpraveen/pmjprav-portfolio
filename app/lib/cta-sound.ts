@@ -16,7 +16,7 @@ const NOTES = [72, 76, 79, 84]; // MIDI: C5, E5, G5, C6
 const STEP = 0.03; // seconds per note
 const TAIL = 0.04; // fade after the last note
 
-function context() {
+export function context() {
   if (typeof window === "undefined") return null;
   if (!ctx) {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Ref } from "react";
 import type { ClientLogo } from "../../content/clients";
 import { CoverVideo } from "./CoverVideo";
+import { PressSound } from "./PressSound";
 import { PreloadLink, type ImagePreload } from "./PreloadLink";
 
 export type TileFaceProps = {
@@ -87,14 +88,18 @@ type HomeTileProps = TileFaceProps & {
 export function HomeTile({ href, preloadImage, ...face }: HomeTileProps) {
   if (preloadImage) {
     return (
-      <PreloadLink href={href} className={tileClass} image={preloadImage}>
-        <TileFace {...face} />
-      </PreloadLink>
+      <PressSound>
+        <PreloadLink href={href} className={tileClass} image={preloadImage}>
+          <TileFace {...face} />
+        </PreloadLink>
+      </PressSound>
     );
   }
   return (
-    <Link href={href} className={tileClass}>
-      <TileFace {...face} />
-    </Link>
+    <PressSound>
+      <Link href={href} className={tileClass}>
+        <TileFace {...face} />
+      </Link>
+    </PressSound>
   );
 }

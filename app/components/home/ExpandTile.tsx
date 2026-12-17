@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { primeCtaSound } from "../../lib/cta-sound";
+import { playPress, playRelease } from "../../lib/ui-sound";
 import { CoverVideo } from "./CoverVideo";
 import { TileFace, tileClass, type TileFaceProps } from "./HomeTile";
 
@@ -58,6 +60,8 @@ export function ExpandTile({ description, link, note, ...face }: ExpandTileProps
     const r = mediaRef.current!.getBoundingClientRect();
     return { top: r.top, left: r.left, width: r.width, height: r.height };
   }
+
+  useEffect(() => primeCtaSound(), []);
 
   // Opening: the dialog is in the DOM once `open` is true, so animate from the tile's box.
   useEffect(() => {
@@ -132,6 +136,12 @@ export function ExpandTile({ description, link, note, ...face }: ExpandTileProps
           openedByPointer.current = event.detail > 0;
           setQuiet(false);
           setOpen(true);
+        }}
+        onPointerDown={(event) => {
+          if (event.pointerType === "mouse") playPress();
+        }}
+        onPointerUp={(event) => {
+          if (event.pointerType === "mouse") playRelease();
         }}
         onKeyDown={() => setQuiet(false)}
         onBlur={() => setQuiet(false)}
