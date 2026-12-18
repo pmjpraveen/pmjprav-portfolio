@@ -199,7 +199,7 @@ function Report({ report, days }: { report: Awaited<ReturnType<typeof getReport>
       </div>
 
       <p className="text-meta text-smoke">
-        Bounce rate is the share of visits that saw one page and no other. No cookies and no personal data. A visitor is counted once per day, so someone who returns on another day counts
+        Bounce rate is the share of visits that saw one page and did nothing else: no other page, and no click on the résumé, email, booking or an outside link. No cookies and no personal data. A visitor is counted once per day, so someone who returns on another day counts
         again. Days are India time.
       </p>
     </>

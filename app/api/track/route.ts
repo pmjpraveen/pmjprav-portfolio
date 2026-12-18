@@ -37,6 +37,8 @@ export async function POST(request: Request) {
     if (finished === true) hit.fields.push([`done:${path}`, 1]);
   } else if (type === "action" && typeof action === "string" && Object.hasOwn(ACTIONS, action)) {
     hit.fields.push([`e:${action}`, 1]);
+    // The visit's first action counts as exploring, so it is not a bounce.
+    if (explored === true) hit.fields.push(["explored", 1]);
   }
 
   if (hit.fields.length) await record(hit).catch((error) => console.error(error));

@@ -43,6 +43,21 @@ function visitStep(path: string): { visit: boolean; explored: boolean } {
   }
 }
 
+/**
+ * A click on the résumé, email, booking or an outside link is engagement too,
+ * so it ends the bounce just like a second page would. True the first time only.
+ */
+function exploreByAction(): boolean {
+  try {
+    const saved = JSON.parse(localStorage.getItem(VISIT) ?? "null") as Visit | null;
+    if (!saved?.landing) return false;
+    localStorage.setItem(VISIT, JSON.stringify({ ...saved, last: Date.now(), landing: "" }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Time spent reading keeps the visit alive. */
 function keepVisitAlive() {
   try {
@@ -135,7 +150,7 @@ export function Tracker() {
             : href.startsWith("http") && URL.parse(href)?.host !== location.host
               ? "outbound"
               : null);
-      if (action) send({ type: "action", path, action });
+      if (action) send({ type: "action", path, action, explored: exploreByAction() });
     }
 
     document.addEventListener("visibilitychange", onVisibility);
